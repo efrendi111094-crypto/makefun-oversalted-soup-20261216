@@ -49,6 +49,8 @@ def validate(text: str) -> None:
         raise ValueError(f"gate: {len(text)} chars, need {MIN_CHARS}-{MAX_CHARS}")
     if not text.strip():
         raise ValueError("gate: text is only white space")
+    if text != text.strip() or "\t" in text:
+        raise ValueError("gate: no leading/trailing space or tabs allowed")
     words = len(text.split())
     if words > MAX_WORDS:
         raise ValueError(f"brief: {words} words, need at most {MAX_WORDS}")
